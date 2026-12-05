@@ -93,3 +93,14 @@ Column names are case-insensitive. Dates can include a year; if the year is omit
 - **No data appears:** Confirm the CSV is in the same repository folder as `airscope_app.py`, or upload a CSV/Excel file in the app sidebar.
 - **Wrong date interpretation:** Use dates with an explicit year, such as `15 Aug 2026`, and set the sidebar year correctly for dates without a year.
 - **Private student data:** Do not upload personal or confidential data to a public repository. For private data, use a private repository and confirm the hosting account's access settings before deployment.
+
+
+## Updating the deployed dashboard
+
+1. Extract the ZIP.
+2. In your existing GitHub repository `airscope-aqi-dashboard`, replace `airscope_app.py` and `requirements.txt` with the versions in this folder. Keep the existing CSV file.
+3. Commit the changes to the `main` branch.
+4. Streamlit Community Cloud detects the commit and redeploys the existing app. Open **Manage app → Logs** to monitor the build.
+5. Set the app's Python version to **3.12** in Advanced settings before redeploying.
+
+The app uses daily AQI records only. It does not fabricate hourly values or pollutant concentrations.
