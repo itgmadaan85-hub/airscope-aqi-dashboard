@@ -249,7 +249,7 @@ if page == "AQI Overview":
             color_discrete_sequence=["#17836b"],
         )
         fig.update_layout(plot_bgcolor="white", paper_bgcolor="white")
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
     with right:
         counts = (
             filtered["Category"].value_counts()
@@ -263,7 +263,7 @@ if page == "AQI Overview":
             category_orders={"Category": CATEGORY_ORDER},
         )
         fig.update_layout(showlegend=False, plot_bgcolor="white", paper_bgcolor="white")
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
 
     st.info(
         "This dataset contains daily AQI values only. Pollutant concentrations "
@@ -295,7 +295,7 @@ elif page == "Historical Trends":
         xaxis_title="Date", yaxis_title="AQI",
         hovermode="x unified", plot_bgcolor="white", paper_bgcolor="white",
     )
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, use_container_width=True)
 
     monthly = (
         chart_df.set_index("Date")["AQI"].resample("MS").mean()
@@ -308,7 +308,7 @@ elif page == "Historical Trends":
             color_discrete_sequence=["#29977e"],
         )
         fig.update_layout(plot_bgcolor="white", paper_bgcolor="white")
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
 
     st.markdown("#### Monthly AQI distribution")
     chart_df["Month"] = chart_df["Date"].dt.strftime("%b %Y")
@@ -320,12 +320,12 @@ elif page == "Historical Trends":
     fig.update_layout(showlegend=False, height=390, margin=dict(l=20,r=20,t=65,b=25),
                       xaxis_title="Month", yaxis_title="Daily AQI",
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="white")
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, use_container_width=True)
 
     st.markdown("#### Statistical summary")
     st.dataframe(
         chart_df["AQI"].describe().rename("AQI").to_frame(),
-        width="stretch",
+        use_container_width=True,
     )
 
 # -------------------------- Page 3: Scatter & patterns --------------------------
@@ -355,7 +355,7 @@ elif page == "AQI Scatter & Patterns":
         fig.update_layout(height=430, hovermode="closest", margin=dict(l=20,r=20,t=65,b=25),
                           xaxis_title="Observation date", yaxis_title="AQI",
                           paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="white")
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
     with right:
         counts_sc = (scatter_df["Category"].value_counts()
                      .reindex(CATEGORY_ORDER, fill_value=0)
@@ -366,7 +366,7 @@ elif page == "AQI Scatter & Patterns":
                      title="Observation mix")
         fig.update_layout(showlegend=False, height=430, margin=dict(l=10,r=15,t=65,b=25),
                           paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="white")
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
 
     st.markdown("#### AQI level across the observation sequence")
     fig = px.scatter(
@@ -380,7 +380,7 @@ elif page == "AQI Scatter & Patterns":
     fig.update_layout(height=390, margin=dict(l=20,r=20,t=65,b=25),
                       xaxis_title="Observation number (chronological)", yaxis_title="AQI",
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="white")
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, use_container_width=True)
     st.caption("Each dot represents one recorded daily AQI observation. The colours indicate the AQI category.")
 
 # -------------------------- Page 4: Categories --------------------------
@@ -405,7 +405,7 @@ elif page == "Category Analysis":
         fig.update_layout(showlegend=False, height=390, margin=dict(l=10,r=35,t=65,b=20),
                           paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="white",
                           xaxis_title="Number of days", yaxis_title="")
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
     with right:
         nonzero = counts[counts["Days"] > 0].copy()
         fig = px.pie(
@@ -418,9 +418,9 @@ elif page == "Category Analysis":
                           marker=dict(line=dict(color="white", width=3)))
         fig.update_layout(height=390, margin=dict(l=10,r=10,t=65,b=20),
                           paper_bgcolor="rgba(0,0,0,0)")
-        st.plotly_chart(fig, width="stretch")
+        st.plotly_chart(fig, use_container_width=True)
 
-    st.dataframe(counts, hide_index=True, width="stretch")
+    st.dataframe(counts, hide_index=True, use_container_width=True)
     st.markdown("#### AQI spread within each category")
     nonempty = filtered[filtered["Category"].isin(filtered.loc[filtered["Category"].isin(CATEGORY_ORDER), "Category"].unique())].copy()
     fig = px.strip(
@@ -434,7 +434,7 @@ elif page == "Category Analysis":
     fig.update_layout(showlegend=False, height=410, margin=dict(l=20,r=20,t=65,b=25),
                       xaxis_title="AQI category", yaxis_title="Daily AQI",
                       paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="white")
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, use_container_width=True)
 
 # -------------------------- Page 5: Calendar --------------------------
 elif page == "Calendar Heatmap":
@@ -486,7 +486,7 @@ elif page == "Calendar Heatmap":
         plot_bgcolor="white", paper_bgcolor="white", height=390,
         margin=dict(l=20,r=20,t=65,b=20),
     )
-    st.plotly_chart(fig, width="stretch")
+    st.plotly_chart(fig, use_container_width=True)
     st.caption("Each cell is a calendar day. The number is the day of the month; colour represents AQI.")
 
 # -------------------------- Page 6: Location comparison --------------------------
@@ -528,15 +528,15 @@ elif page == "Location Comparison":
                 title="Average AQI by location",
             )
             fig.update_layout(showlegend=False, plot_bgcolor="white", paper_bgcolor="white")
-            st.plotly_chart(fig, width="stretch")
+            st.plotly_chart(fig, use_container_width=True)
         with right:
             fig = px.line(
                 compare_df, x="Date", y="AQI", color="Location",
                 markers=True, title="Daily AQI comparison",
             )
             fig.update_layout(plot_bgcolor="white", paper_bgcolor="white")
-            st.plotly_chart(fig, width="stretch")
-        st.dataframe(avg.round(1), hide_index=True, width="stretch")
+            st.plotly_chart(fig, use_container_width=True)
+        st.dataframe(avg.round(1), hide_index=True, use_container_width=True)
 
 # -------------------------- Page 7: Data Explorer --------------------------
 elif page == "Data Explorer":
@@ -550,7 +550,7 @@ elif page == "Data Explorer":
     table_df = filtered[filtered["Category"].isin(selected_categories)].copy()
     table_df["Date"] = table_df["Date"].dt.strftime("%d %b %Y")
     st.write(f"Showing **{len(table_df)}** rows")
-    st.dataframe(table_df, hide_index=True, width="stretch")
+    st.dataframe(table_df, hide_index=True, use_container_width=True)
 
     csv_bytes = table_df.to_csv(index=False).encode("utf-8")
     st.download_button(
