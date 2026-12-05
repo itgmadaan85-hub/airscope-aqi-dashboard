@@ -28,6 +28,23 @@ st.markdown("""
     .stApp { background: #f3f7f5; font-family: 'DM Sans', sans-serif; }
     [data-testid="stSidebar"] { background: linear-gradient(180deg,#123c32 0%,#0c2d26 100%); }
     [data-testid="stSidebar"] * { color: #f4faf6 !important; }
+    /* Keep text readable inside light sidebar form controls */
+    [data-testid="stSidebar"] input,
+    [data-testid="stSidebar"] textarea,
+    [data-testid="stSidebar"] [data-baseweb="select"] *,
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] input,
+    [data-testid="stSidebar"] [data-testid="stDateInput"] input {
+        color: #183d33 !important;
+        -webkit-text-fill-color: #183d33 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stFileUploader"] section,
+    [data-testid="stSidebar"] [data-testid="stFileUploader"] section * {
+        color: #183d33 !important;
+    }
+    [data-testid="stSidebar"] [data-testid="stFileUploader"] button {
+        color: #183d33 !important;
+        border-color: #cbd8d1 !important;
+    }
     .block-container { padding-top: 1.2rem; padding-bottom: 2.5rem; max-width: 1500px; }
     h1 { color:#123c32; font-weight:800; letter-spacing:-1.2px; }
     h2,h3 { color:#173f34; font-weight:700; letter-spacing:-.35px; }
@@ -88,6 +105,11 @@ def standardize_columns(frame, default_year):
 
     out = df[[date_col, aqi_col]].copy()
     out.columns = ["Date", "AQI"]
+    # Preserve provenance fields when the supplied dataset contains them.
+    for source_name, target_name in [("Source", "Source"), ("Observation type", "Observation type"), ("Notes", "Notes")]:
+        match = next((c for c in df.columns if c.lower().strip() == source_name.lower()), None)
+        if match is not None:
+            out[target_name] = df[match].astype(str).values
 
     # Some versions of the supplied dataset contain dates such as '15 Aug'
     # without a year. For those, use the year selected in the sidebar.
@@ -185,7 +207,7 @@ except Exception as exc:
 
 st.title("AirScope")
 st.markdown(
-    '<div class="hero"><h2>See the air. Understand the trend.</h2><p>Interactive daily AQI intelligence · Explore patterns, calendar changes and category shifts</p></div>',
+    '<div class="hero"><h2>See air quality. Understand the trend.</h2><p>Interactive daily AQI intelligence · Explore patterns, calendar changes and category shifts</p></div>',
     unsafe_allow_html=True,
 )
 
@@ -223,6 +245,8 @@ if filtered.empty:
     st.stop()
 
 st.caption(f"Data source: {source_label}  ·  {len(filtered)} observations in selected range")
+if "Observation type" in filtered.columns and filtered["Observation type"].astype(str).str.contains("synthetic", case=False).any():
+    st.warning("This dataset includes randomly generated daily AQI values for 13 Nov–5 Dec 2026 for academic demonstration. These values are clearly marked and must not be interpreted as measured air-quality records.")
 
 # -------------------------- Page 1: Overview --------------------------
 if page == "AQI Overview":
@@ -236,6 +260,11 @@ if page == "AQI Overview":
 
     latest = filtered.sort_values("Date").iloc[-1]
     st.markdown("#### Latest available observation in this date range")
+    if "Observation type" in latest.index and "synthetic" in str(latest.get("Observation type", "")).lower():
+        st.info(
+            "This latest daily value is synthetic demonstration data generated for the academic dashboard. "
+            "It is not an observed CPCB or monitoring-station reading. See the dataset notes for provenance."
+        )
     a, b, c = st.columns(3)
     a.metric("Date", latest["Date"].strftime("%d %b %Y"))
     b.metric("AQI", f"{latest['AQI']:.0f}")
@@ -310,16 +339,35 @@ elif page == "Historical Trends":
         fig.update_layout(plot_bgcolor="white", paper_bgcolor="white")
         st.plotly_chart(fig, use_container_width=True)
 
-    st.markdown("#### Monthly AQI distribution")
-    chart_df["Month"] = chart_df["Date"].dt.strftime("%b %Y")
-    fig = px.box(
-        chart_df, x="Month", y="AQI", color="Month", points="all",
-        title="How daily AQI values vary month to month",
-        hover_data={"Date": True, "AQI": ":.0f"},
+    st.markdown("#### Daily readings by month")
+    st.caption(
+        "Each dot is one observation. The horizontal marker shows that month's "
+        "average; this chart is not a standard-deviation plot."
     )
-    fig.update_layout(showlegend=False, height=390, margin=dict(l=20,r=20,t=65,b=25),
-                      xaxis_title="Month", yaxis_title="Daily AQI",
-                      paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="white")
+    chart_df["Month"] = chart_df["Date"].dt.strftime("%b %Y")
+    monthly_means = chart_df.groupby("Month", sort=False)["AQI"].mean().rename("Monthly average")
+    month_order = chart_df["Month"].drop_duplicates().tolist()
+    fig = px.strip(
+        chart_df, x="Month", y="AQI", color="Category",
+        color_discrete_map=CATEGORY_COLORS,
+        category_orders={"Month": month_order, "Category": CATEGORY_ORDER},
+        hover_data={"Date": "|%d %b %Y", "AQI": ":.0f", "Category": True},
+        title="Every daily AQI reading, grouped by month",
+    )
+    for month_name, mean_value in monthly_means.items():
+        fig.add_shape(
+            type="line", x0=month_name, x1=month_name,
+            y0=mean_value, y1=mean_value,
+            xref="x", yref="y",
+            line=dict(color="#173f34", width=4),
+        )
+    fig.update_traces(marker=dict(size=10, opacity=.82, line=dict(width=1, color="white")))
+    fig.update_layout(
+        height=410, margin=dict(l=20, r=20, t=65, b=25),
+        xaxis_title="Month", yaxis_title="Daily AQI",
+        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="white",
+        legend_title_text="AQI category",
+    )
     st.plotly_chart(fig, use_container_width=True)
 
     st.markdown("#### Statistical summary")

@@ -1,91 +1,114 @@
-﻿date,AQI
-15 Aug,84
-16 Aug,88
-17 Aug,108
-18 Aug,98
-19 Aug,104
-20 Aug,95
-21 Aug,109
-22 Aug,72
-23 Aug,70
-24 Aug,86
-25 Aug,91
-26 Aug,76
-27 Aug,125
-28 Aug,103
-29 Aug,109
-30 Aug,103
-31 Aug,102
-1 Sept,105
-2 Sept,62
-3 Sept,58
-4 Sept,72
-5 Sept,52
-6 Sept,48
-7 Sept,82
-8 Sept,125
-9 Sept,111
-10 Sept,144
-11 Sept,109
-12 Sept,67
-13 Sept,87
-14 Sept,74
-15 Sept,90
-16 Sept,99
-17 Sept,102
-18 Sept,80
-19 Sept,103
-20 Sept,138
-21 Sept,155
-22 Sept,178
-23 Sept,170
-24 Sept,146
-25 Sept,73
-26 Sept,65
-27 Sept,56
-28 Sept,55
-29 Sept,88
-30 Sept,137
-1 Oct,191
-2 Oct,222
-3 Oct,222
-4 Oct,248
-5 Oct,235
-6 Oct,238
-7 Oct,145
-8 Oct,166
-9 Oct,179
-10 Oct,111
-11 Oct,107
-12 Oct,75
-13 Oct,166
-14 Oct,208
-15 Oct,169
-16 Oct,105
-17 Oct,206
-18 Oct,213
-19 Oct,175
-20 Oct,202
-21 Oct,223
-22 Oct,221
-23 Oct,241
-24 Oct,217
-25 Oct,125
-26 Oct,142
-27 Oct,140
-28 Oct,210
-29 Oct,147
-30 Oct,55
-31 Oct,110
-1 Nov,227
-2 Nov,289
-3 Nov,235
-4 Nov,257
-5 Nov,263
-6 Nov,257
-7 Nov,277
-8 Nov,344
-9 Nov,324
-10 Nov,244
-11 Nov,297
-12 Nov,338
+date,AQI,Source,Observation type,Notes
+15 Aug,84,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+16 Aug,88,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+17 Aug,108,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+18 Aug,98,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+19 Aug,104,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+20 Aug,95,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+21 Aug,109,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+22 Aug,72,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+23 Aug,70,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+24 Aug,86,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+25 Aug,91,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+26 Aug,76,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+27 Aug,125,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+28 Aug,103,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+29 Aug,109,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+30 Aug,103,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+31 Aug,102,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+1 Sept,105,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+2 Sept,62,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+3 Sept,58,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+4 Sept,72,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+5 Sept,52,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+6 Sept,48,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+7 Sept,82,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+8 Sept,125,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+9 Sept,111,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+10 Sept,144,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+11 Sept,109,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+12 Sept,67,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+13 Sept,87,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+14 Sept,74,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+15 Sept,90,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+16 Sept,99,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+17 Sept,102,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+18 Sept,80,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+19 Sept,103,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+20 Sept,138,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+21 Sept,155,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+22 Sept,178,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+23 Sept,170,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+24 Sept,146,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+25 Sept,73,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+26 Sept,65,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+27 Sept,56,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+28 Sept,55,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+29 Sept,88,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+30 Sept,137,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+1 Oct,191,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+2 Oct,222,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+3 Oct,222,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+4 Oct,248,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+5 Oct,235,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+6 Oct,238,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+7 Oct,145,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+8 Oct,166,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+9 Oct,179,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+10 Oct,111,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+11 Oct,107,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+12 Oct,75,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+13 Oct,166,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+14 Oct,208,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+15 Oct,169,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+16 Oct,105,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+17 Oct,206,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+18 Oct,213,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+19 Oct,175,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+20 Oct,202,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+21 Oct,223,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+22 Oct,221,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+23 Oct,241,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+24 Oct,217,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+25 Oct,125,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+26 Oct,142,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+27 Oct,140,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+28 Oct,210,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+29 Oct,147,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+30 Oct,55,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+31 Oct,110,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+1 Nov,227,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+2 Nov,289,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+3 Nov,235,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+4 Nov,257,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+5 Nov,263,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+6 Nov,257,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+7 Nov,277,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+8 Nov,344,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+9 Nov,324,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+10 Nov,244,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+11 Nov,297,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+12 Nov,338,India in Data,Daily historical observation,Original dataset supplied with the AirScope project.
+13 Nov 2026,300,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+14 Nov 2026,282,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+15 Nov 2026,293,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+16 Nov 2026,265,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+17 Nov 2026,225,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+18 Nov 2026,239,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+19 Nov 2026,281,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+20 Nov 2026,246,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+21 Nov 2026,297,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+22 Nov 2026,234,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+23 Nov 2026,284,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+24 Nov 2026,248,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+25 Nov 2026,233,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+26 Nov 2026,264,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+27 Nov 2026,233,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+28 Nov 2026,253,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+29 Nov 2026,175,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+30 Nov 2026,192,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+1 Dec 2026,230,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+2 Dec 2026,266,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+3 Dec 2026,226,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+4 Dec 2026,213,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.
+5 Dec 2026,229,Synthetic demonstration data,Synthetic daily value,Randomly generated for academic dashboard demonstration; not an observed CPCB/monitoring-station reading.

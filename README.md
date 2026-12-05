@@ -104,3 +104,11 @@ Column names are case-insensitive. Dates can include a year; if the year is omit
 5. Set the app's Python version to **3.12** in Advanced settings before redeploying.
 
 The app uses daily AQI records only. It does not fabricate hourly values or pollutant concentrations.
+
+
+## Updated dataset note (5 Dec 2026)
+The included dataset now has one additional Ghaziabad reading: AQI 290 at 11:00 AM IST on 5 Dec 2026, reported on AQI247 using the CPCB National AQI scale. This is an intraday reading, not a completed daily average. The 90 historical observations (15 Aug–12 Nov 2026) remain attributed to India in Data. No values are invented for 13 Nov–4 Dec. See the Excel workbook's "Source Notes" sheet for provenance and comparability details.
+
+
+## Dataset provenance note
+The dataset contains the original daily observations through 12 Nov 2026. Daily values from 13 Nov through 5 Dec 2026 are randomly generated synthetic demonstration values for academic dashboard visualization. They are explicitly marked in the `Source`, `Observation type`, and `Notes` columns. Do not describe them as measured CPCB or monitoring-station data.
