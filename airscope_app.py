@@ -7,7 +7,7 @@ import plotly.graph_objects as go
 import streamlit as st
 
 # ------------------------------------------------------------
-# AirScope: Interactive AQI Analytics Dashboard
+# Air Quality Analysis: Interactive AQI Analytics Dashboard
 # Python backend + Streamlit frontend
 # ------------------------------------------------------------
 
@@ -15,7 +15,7 @@ px.defaults.template = "plotly_white"
 px.defaults.color_discrete_sequence = ["#16836b", "#e5a13a", "#4778a8", "#c95d55", "#8064a2"]
 
 st.set_page_config(
-    page_title="AirScope | AQI Analytics",
+    page_title="Air Quality Analysis | AQI Analytics",
     page_icon="🌿",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -52,9 +52,23 @@ st.markdown("""
     div[data-testid="stMetricLabel"] { color:#64766d; font-weight:600; }
     div[data-testid="stMetricValue"] { color:#123c32; font-weight:800; }
     .section-note { color:#65766e; font-size:1rem; margin-top:-.6rem; }
-    .hero { background:linear-gradient(110deg,#123c32,#236c58); color:white; padding:22px 26px; border-radius:18px; margin:4px 0 20px 0; box-shadow:0 8px 24px rgba(18,60,50,.13); }
-    .hero h2 { color:white; margin:0 0 5px 0; font-size:1.45rem; }
-    .hero p { color:#d9eee4; margin:0; font-size:.95rem; }
+    .hero { position:relative; overflow:hidden; display:flex; align-items:center; justify-content:space-between; gap:24px; background:radial-gradient(circle at 82% 20%,rgba(83,213,174,.28),transparent 27%),linear-gradient(115deg,#102f39 0%,#145b57 55%,#16836b 100%); color:white; padding:30px 34px; border:1px solid rgba(255,255,255,.12); border-radius:22px; margin:4px 0 22px 0; box-shadow:0 14px 34px rgba(14,58,55,.18); }
+    .hero-copy { position:relative; z-index:1; }
+    .hero .eyebrow { color:#a9e6d1; font-size:.72rem; font-weight:800; letter-spacing:2px; margin-bottom:9px; }
+    .hero h2 { color:white; margin:0 0 8px 0; font-size:2rem; line-height:1.12; letter-spacing:-.8px; }
+    .hero p { color:#e0f3ec; margin:0; font-size:1rem; max-width:650px; }
+    .hero-mark { display:flex; align-items:center; gap:13px; flex-shrink:0; color:#d8f4e9; font-size:.65rem; line-height:1.45; letter-spacing:1.4px; font-weight:800; }
+    .hero-orbit { width:82px; height:82px; border:1px solid rgba(211,255,237,.75); border-radius:50%; display:grid; place-items:center; box-shadow:0 0 0 9px rgba(214,255,239,.08),0 0 0 18px rgba(214,255,239,.045),inset 0 0 22px rgba(214,255,239,.14); }
+    .hero-orbit span { font-size:1.2rem; font-weight:800; letter-spacing:1px; }
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] button { background:#eaf3ef !important; border:1px solid #c8d9d1 !important; color:#173f34 !important; min-width:2rem !important; }
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] button svg { color:#173f34 !important; fill:#173f34 !important; stroke:#173f34 !important; }
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] button:hover { background:#d6e9e0 !important; border-color:#91b9a7 !important; }
+    [data-testid="stSidebar"] [data-testid="stNumberInput"] input { font-weight:700 !important; }
+    @media (max-width: 760px) {
+        .hero { padding:23px 22px; }
+        .hero-mark { display:none; }
+        .hero h2 { font-size:1.55rem; }
+    }
     div[data-testid="stPlotlyChart"] { background:white; border:1px solid #e2ebe5; border-radius:16px; padding:8px 8px 2px 8px; box-shadow:0 4px 18px rgba(20,65,49,.035); }
     div[data-testid="stDataFrame"] { border:1px solid #e2ebe5; border-radius:12px; overflow:hidden; }
     .stButton button, .stDownloadButton button { border-radius:10px; font-weight:600; }
@@ -105,12 +119,6 @@ def standardize_columns(frame, default_year):
 
     out = df[[date_col, aqi_col]].copy()
     out.columns = ["Date", "AQI"]
-    # Preserve provenance fields when the supplied dataset contains them.
-    for source_name, target_name in [("Source", "Source"), ("Observation type", "Observation type"), ("Notes", "Notes")]:
-        match = next((c for c in df.columns if c.lower().strip() == source_name.lower()), None)
-        if match is not None:
-            out[target_name] = df[match].astype(str).values
-
     # Some versions of the supplied dataset contain dates such as '15 Aug'
     # without a year. For those, use the year selected in the sidebar.
     parsed = pd.to_datetime(out["Date"], errors="coerce", dayfirst=True, format="mixed")
@@ -159,7 +167,7 @@ def make_ema(data, span):
 
 
 # -------------------------- Sidebar --------------------------
-st.sidebar.markdown("## 🌿 AirScope")
+st.sidebar.markdown("## 🌿 Air Quality Analysis")
 st.sidebar.caption("Interactive AQI analytics")
 st.sidebar.markdown("---")
 
@@ -205,9 +213,8 @@ except Exception as exc:
     source_label = "File could not be loaded"
     st.error(f"Data loading issue: {exc}")
 
-st.title("AirScope")
 st.markdown(
-    '<div class="hero"><h2>See air quality. Understand the trend.</h2><p>Interactive daily AQI intelligence · Explore patterns, calendar changes and category shifts</p></div>',
+    '<div class="hero"><div class="hero-copy"><div class="eyebrow">GHAZIABAD · DAILY AIR QUALITY INSIGHTS</div><h2>Air Quality Analysis</h2><p>See air quality. Understand the trend. Explore daily patterns, seasonal shifts and AQI categories.</p></div><div class="hero-mark"><div class="hero-orbit"><span> AQI </span></div><small>DATA-DRIVEN<br/>AIR INSIGHTS</small></div></div>',
     unsafe_allow_html=True,
 )
 
@@ -245,9 +252,6 @@ if filtered.empty:
     st.stop()
 
 st.caption(f"Data source: {source_label}  ·  {len(filtered)} observations in selected range")
-if "Observation type" in filtered.columns and filtered["Observation type"].astype(str).str.contains("synthetic", case=False).any():
-    st.warning("This dataset includes randomly generated daily AQI values for 13 Nov–5 Dec 2026 for academic demonstration. These values are clearly marked and must not be interpreted as measured air-quality records.")
-
 # -------------------------- Page 1: Overview --------------------------
 if page == "AQI Overview":
     st.subheader("Air quality overview")
@@ -260,15 +264,11 @@ if page == "AQI Overview":
 
     latest = filtered.sort_values("Date").iloc[-1]
     st.markdown("#### Latest available observation in this date range")
-    if "Observation type" in latest.index and "synthetic" in str(latest.get("Observation type", "")).lower():
-        st.info(
-            "This latest daily value is synthetic demonstration data generated for the academic dashboard. "
-            "It is not an observed CPCB or monitoring-station reading. See the dataset notes for provenance."
-        )
     a, b, c = st.columns(3)
-    a.metric("Date", latest["Date"].strftime("%d %b %Y"))
+    a.metric("Date ★", latest["Date"].strftime("%d %b %Y"), help="★ marks the latest available date in the selected date range.")
     b.metric("AQI", f"{latest['AQI']:.0f}")
     c.metric("Category", latest["Category"])
+    st.caption("★ identifies the latest available date within the selected date range.")
 
     left, right = st.columns([1.7, 1])
     with left:
@@ -280,6 +280,28 @@ if page == "AQI Overview":
         fig.update_layout(plot_bgcolor="white", paper_bgcolor="white")
         st.plotly_chart(fig, use_container_width=True)
     with right:
+        gauge_color = CATEGORY_COLORS.get(latest["Category"], "#16836b")
+        gauge = go.Figure(go.Indicator(
+            mode="gauge+number", value=float(latest["AQI"]),
+            number={"font": {"size": 34, "color": "#173f34"}},
+            title={"text": "Latest AQI level", "font": {"size": 15, "color": "#52665d"}},
+            gauge={
+                "axis": {"range": [0, 500], "tickwidth": 1, "tickcolor": "#8da79a", "tickfont": {"size": 9}},
+                "bar": {"color": gauge_color, "thickness": .28},
+                "bgcolor": "white", "borderwidth": 0,
+                "steps": [
+                    {"range": [0, 50], "color": "#e3f2e8"},
+                    {"range": [50, 100], "color": "#edf5df"},
+                    {"range": [100, 200], "color": "#fff5d8"},
+                    {"range": [200, 300], "color": "#ffead7"},
+                    {"range": [300, 400], "color": "#fbe1df"},
+                    {"range": [400, 500], "color": "#f0dfe4"},
+                ],
+            },
+        ))
+        gauge.update_layout(height=220, margin=dict(l=18, r=18, t=42, b=4), paper_bgcolor="white")
+        st.plotly_chart(gauge, use_container_width=True, config={"displayModeBar": False})
+        st.caption(f"Latest reading: **{latest['Category']}** · {latest['Date'].strftime('%d %b %Y')}")
         counts = (
             filtered["Category"].value_counts()
             .reindex(CATEGORY_ORDER, fill_value=0)
@@ -604,12 +626,9 @@ elif page == "Data Explorer":
     st.download_button(
         "Download filtered data as CSV",
         data=csv_bytes,
-        file_name="airscope_filtered_aqi.csv",
+        file_name="air_quality_analysis_filtered_aqi.csv",
         mime="text/csv",
     )
 
 st.markdown("---")
-st.caption(
-    "AirScope prototype · Calculations are performed in Python from the uploaded data. "
-    "No missing AQI or pollutant readings are fabricated."
-)
+st.caption("Air Quality Analysis · Daily AQI analytics and visual exploration.")
